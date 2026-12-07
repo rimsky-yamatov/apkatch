@@ -4,7 +4,9 @@
   "description": "Scratch (.sb3/.sb2/.sb) to Android APK, entirely in your browser.",
   "type": "module",
   "license": "MIT",
-  "bin": { "apkatch": "cli/apkatch.mjs" },
+  "bin": {
+    "apkatch": "cli/apkatch.mjs"
+  },
   "scripts": {
     "build:runtime": "node tools/build-runtime.mjs",
     "build:template": "bash android/build-template.sh",
@@ -12,11 +14,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
-    "fflate": "^0.8.2",
-    "scratch-audio": "2.0.276",
-    "scratch-render": "2.2.84",
-    "scratch-storage": "6.2.1",
-    "scratch-svg-renderer": "3.1.19",
-    "scratch-vm": "5.0.300"
+    "fflate": "^0.8.2"
   }
 }
