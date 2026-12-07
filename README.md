@@ -42,13 +42,16 @@ npm install
 npm run build:runtime     # fetch pinned scratch-vm & co. from npm → docs/runtime
 npm run build:template    # needs javac, aapt, dx, android-23.jar (Ubuntu: aapt dalvik-exchange libandroid-23-java)
 npm test                  # builds an APK and verifies it with apksigner/aapt/zipalign
+npm run test:browser      # drives the builder UI in headless Chromium and builds an APK
+node tests/browser-player.mjs <dir>   # runs an unpacked APK's assets/www in headless Chromium
 node cli/apkatch.mjs game.sb3 -o game.apk --name "My Game" --package com.me.game --gamepad arrows
 ```
 
 ## Notes
 - Self-signed apps show a Play Protect warning on install; allow installing from unknown sources.
 - Keep your exported key file: apps can only be updated with the same key and package name.
-- The APK structure is verified with Android SDK tools; on-device behavior of the player depends on the device's WebView.
+- The APK structure is verified with Android SDK tools, and the player + builder UI are exercised in headless Chromium (WebGL via SwiftShader). Behavior on a phone still depends on the device's WebView.
+- If an old build misbehaves, rebuild after hard-reloading the site: the splash screen's small footer shows which apkatch version made the APK.
 
 ## Licenses
 - apkatch's own code: MIT (`LICENSE`).
