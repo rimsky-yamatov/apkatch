@@ -37,3 +37,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg,#000);color:#
 #splash.ready #splashmsg{font-size:18px;opacity:1;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#splash.ready #splashmsg{animation:none}}
+#splashver{position:absolute;bottom:10px;left:0;right:0;font-size:10px;opacity:.35}

@@ -164,6 +164,7 @@
   function boot() {
     document.documentElement.style.setProperty('--bg', cfg.background || '#000');
     document.title = cfg.title || 'Scratch';
+    $('splashver').textContent = (cfg.builtWith || 'apkatch') + ' · player r2';
     $('splashtitle').textContent = cfg.showSplashTitle === false ? '' : (cfg.title || '');
     if (cfg.splashImage) $('splashimg').style.backgroundImage = 'url(' + cfg.splashImage + ')'; else $('splashimg').style.display = 'none';
     layout();
@@ -181,7 +182,7 @@
     vm.attachV2BitmapAdapter(new (ctor(SR.BitmapAdapter, [], 'BitmapAdapter'))());
     audio = new (ctor(window.ScratchAudio, ['AudioEngine'], 'ScratchAudio'))();
     vm.attachAudioEngine(audio);
-    if (cfg.highQualityPen !== false) renderer.setUseHighQualityRender(true);
+    if (cfg.highQualityPen !== false && typeof renderer.setUseHighQualityRender === 'function') renderer.setUseHighQualityRender(true);
     vm.setCompatibilityMode(cfg.fps !== 60);
     if (cfg.turbo) vm.setTurboMode(true);
     layout();

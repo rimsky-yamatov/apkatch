@@ -1,6 +1,6 @@
 // Fetches the Scratch engine packages from npm (pinned) and writes minified browser bundles to docs/runtime/.
 import { execSync } from 'node:child_process';
-import { mkdirSync, rmSync, copyFileSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, rmSync, copyFileSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { build } from 'esbuild';
 import { resolve, join } from 'node:path';
 
@@ -17,6 +17,7 @@ const sh = (c, cwd) => execSync(c, { cwd, stdio: 'inherit' });
 
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
+rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 for (const [name, [ver, file, dest]] of Object.entries(PKGS)) {
@@ -24,6 +25,11 @@ for (const [name, [ver, file, dest]] of Object.entries(PKGS)) {
   mkdirSync(dir, { recursive: true });
   sh(`npm pack ${name}@${ver} --silent`, dir);
   sh(`tar xzf ${name}-${ver}.tgz`, dir);
+  if (name === 'scratch-storage') { // lazily loaded web worker chunks
+    mkdirSync(join(out, 'chunks'), { recursive: true });
+    const cd = join(dir, 'package', 'dist', 'web', 'chunks');
+    for (const c of readdirSync(cd)) if (c.endsWith('.js')) copyFileSync(join(cd, c), join(out, 'chunks', c));
+  }
   await build({ entryPoints: [join(dir, 'package', file)], outfile: join(out, dest), minify: true, legalComments: 'none', logLevel: 'error', allowOverwrite: true });
   console.log('bundled', dest);
 }
@@ -49,4 +55,6 @@ writeFileSync(join(out, 'NOTICE.txt'), `This app bundles the Scratch engine (scr
 
 // Player files (HTML shell + glue).
 for (const f of ['index.html', 'player.js', 'player.css']) copyFileSync(join(root, 'player', f), join(out, f));
+const list = (d, pre = '') => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? list(join(d, e.name), pre + e.name + '/') : [pre + e.name]);
+writeFileSync(join(out, 'manifest.json'), JSON.stringify(list(out).filter((f) => f !== 'manifest.json').sort()));
 console.log('runtime ready:', out);
