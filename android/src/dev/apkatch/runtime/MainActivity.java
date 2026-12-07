@@ -93,9 +93,9 @@ public class MainActivity extends Activity {
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
                 return serve(req.getUrl());
             }
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
-                return !HOST.equals(req.getUrl().getHost());
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                return !HOST.equals(android.net.Uri.parse(url).getHost());
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
