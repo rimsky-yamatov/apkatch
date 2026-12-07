@@ -1,9 +1,8 @@
-import { buildApk, DEFAULTS } from './lib/apk.js';
+import { buildApk, DEFAULTS, VERSION } from './lib/apk.js';
 import { generateKeystore, loadKeystore, sha256 } from './lib/sign.js';
 import { inspectProject } from './lib/project.js';
 import { makeIcons, loadImage, drawLegacy } from './lib/icon.js';
 
-const RUNTIME = ['index.html', 'player.js', 'player.css', 'scratch-vm.js', 'scratch-render.js', 'scratch-svg-renderer.js', 'scratch-storage.js', 'scratch-audio.js', 'NOTICE.txt'];
 const $ = (id) => document.getElementById(id);
 
 // ---------- i18n ----------
@@ -64,7 +63,7 @@ async function setProject(file) {
   if (info.needs.network) $('pInternet').checked = true;
   if (info.needs.microphone) $('pMic').checked = true;
   if (info.needs.camera) $('pCamera').checked = true;
-  $('build').disabled = false; $('download').hidden = true; $('after').hidden = true;
+  setBusy(false); $('download').hidden = true; $('after').hidden = true;
 }
 $('projectFile').onchange = (e) => setProject(e.target.files[0]);
 const drop = $('drop');
@@ -122,7 +121,7 @@ $('keyNew').onclick = async () => { if (confirm(lang === 'ja' ? '新しいキー
 // ---------- build ----------
 function setStatus(m, err) { const s = $('status'); s.textContent = m; s.classList.toggle('err', !!err); }
 const cache = {};
-async function fetchBytes(url) { if (!cache[url]) { const r = await fetch(url); if (!r.ok) throw new Error('Cannot load ' + url); cache[url] = new Uint8Array(await r.arrayBuffer()); } return cache[url]; }
+async function fetchBytes(url) { if (!cache[url]) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('Cannot load ' + url); cache[url] = new Uint8Array(await r.arrayBuffer()); } return cache[url]; }
 function parseExtra(s) { return s.split(',').map((x) => x.trim()).filter(Boolean).map((x) => { const [l, ...k] = x.split(':'); const key = (k.join(':') || l).trim(); return { label: l.trim(), key: key.toLowerCase() === 'space' ? ' ' : key }; }); }
 
 function options() {
@@ -136,10 +135,12 @@ function options() {
   };
 }
 
-$('build').onclick = async () => {
+const setBusy = (b) => { $('build').disabled = b || !project; $('build2').disabled = b || !project; };
+const runBuild = async () => {
   if (!project) { setStatus(t('needProject'), true); return; }
-  $('build').disabled = true; $('download').hidden = true; $('after').hidden = true; setStatus('…');
+  setBusy(true); $('download').hidden = true; $('after').hidden = true; setStatus('…');
   try {
+    const RUNTIME = await (await fetch('runtime/manifest.json', { cache: 'no-cache' })).json();
     const [template, ...files] = await Promise.all([fetchBytes('template/template.apk'), ...RUNTIME.map((f) => fetchBytes('runtime/' + f))]);
     const runtime = Object.fromEntries(RUNTIME.map((f, i) => [f, files[i]]));
     let icons = {}, splash = null;
@@ -150,13 +151,14 @@ $('build').onclick = async () => {
     const name = `${slug(opts.appName)}-${opts.versionName}.apk`;
     const a = $('download'); URL.revokeObjectURL(a.href); a.href = URL.createObjectURL(new Blob([apk], { type: 'application/vnd.android.package-archive' })); a.download = name;
     a.textContent = `⬇ ${name} (${(apk.length / 1048576).toFixed(1)} MB)`; a.hidden = false;
-    setStatus(lang === 'ja' ? '完成しました。' : 'Done.');
+    setStatus((lang === 'ja' ? '完成しました。' : 'Done.') + ` (apkatch ${VERSION})`);
     const steps = lang === 'ja'
       ? ['APKをAndroid端末に転送（またはこのページを端末で開いてダウンロード）', '「提供元不明のアプリ」のインストールを許可', 'APKをタップしてインストール。Play Protectの警告は自己署名のため出ることがあります']
       : ['Copy the APK to your Android device (or open this page there and download)', 'Allow installing from unknown sources', 'Tap the APK to install. Play Protect may warn because the app is self-signed'];
     const ol = $('after'); ol.innerHTML = ''; steps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); }); ol.hidden = false;
   } catch (e) { console.error(e); setStatus(e.message, true); }
-  finally { $('build').disabled = false; }
+  finally { setBusy(false); $('stage').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 };
+$('build').onclick = runBuild; $('build2').onclick = runBuild;
 
 applyLang(); drawPreviews();

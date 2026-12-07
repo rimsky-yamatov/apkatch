@@ -58,7 +58,7 @@ else { ksJson = await generateKeystore(o.appName); writeFileSync(ksPath, JSON.st
 
 const template = new Uint8Array(readFileSync(join(root, 'template', 'template.apk')));
 const runtime = {};
-for (const f of readdirSync(join(root, 'runtime'))) runtime[f] = new Uint8Array(readFileSync(join(root, 'runtime', f)));
+for (const f of JSON.parse(readFileSync(join(root, 'runtime', 'manifest.json'), 'utf8'))) runtime[f] = new Uint8Array(readFileSync(join(root, 'runtime', f)));
 let icons = {}, splash = null;
 if (opt.icon) {
   const png = new Uint8Array(readFileSync(opt.icon)); splash = png;

@@ -4,6 +4,7 @@ import { buildAxml, T } from './axml.js';
 import { signV1, signV2 } from './sign.js';
 
 const te = new TextEncoder();
+export const VERSION = '0.2.0';
 export const ICON_RES_ID = 0x7f020000;
 export const ORIENTATIONS = { auto: -1, landscape: 6, portrait: 7, 'landscape-locked': 0, 'portrait-locked': 1, 'landscape-reverse': 8, sensor: 10 };
 
@@ -82,7 +83,7 @@ function configJson(o, hasSplash) {
   const c = {
     title: o.appName, background: o.background, fit: o.fit, fps: o.fps, turbo: o.turbo, highQualityPen: o.highQualityPen, maxPixelRatio: o.maxPixelRatio,
     autoStart: o.autoStart, tapText: o.tapText, showMonitors: o.showMonitors, showSplashTitle: o.showSplashTitle, projectFile: 'project.bin',
-    fullscreen: o.fullscreen, keepScreenOn: o.keepScreenOn, backButton: o.backButton, exitMessage: o.exitMessage, debug: o.debug,
+    builtWith: 'apkatch ' + VERSION, fullscreen: o.fullscreen, keepScreenOn: o.keepScreenOn, backButton: o.backButton, exitMessage: o.exitMessage, debug: o.debug,
     gamepad: { controls: gamepadControls(o.gamepad), opacity: o.gamepad.opacity, side: o.gamepad.side, haptics: o.gamepad.haptics },
   };
   if (hasSplash) c.splashImage = 'splash.png';
