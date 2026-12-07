@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>apkatch — Scratch → APK</title>
+<meta name="description" content="Scratchプロジェクトをブラウザだけで署名済みAndroid APKに変換します。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8c1a'/%3E%3Cpath d='M32 10 42 54h-8l-2-9-2 9h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>apkatch</h1></div>
+  <p class="lead" data-i18n="lead"></p>
+  <button id="langBtn" class="ghost" type="button" aria-label="Language">EN</button>
+</header>
+
+<main>
+<section class="step s-events">
+  <h2 data-i18n="s1"></h2>
+  <label class="drop" id="drop" tabindex="0">
+    <input type="file" id="projectFile" accept=".sb3,.sb2,.sb,.json,application/zip" hidden>
+    <b id="dropTitle" data-i18n="drop"></b>
+    <span id="dropInfo" class="muted" data-i18n="dropHint"></span>
+  </label>
+  <ul id="warnings" class="warn" hidden></ul>
+</section>
+
+<section class="step s-looks">
+  <h2 data-i18n="s2"></h2>
+  <div class="grid">
+    <label><span data-i18n="appName"></span><input id="appName" value="My Scratch Game" maxlength="60"></label>
+    <label><span data-i18n="pkg"></span><input id="packageName" value="dev.apkatch.game" autocapitalize="none" spellcheck="false"></label>
+    <label><span data-i18n="verName"></span><input id="versionName" value="1.0"></label>
+    <label><span data-i18n="verCode"></span><input id="versionCode" type="number" min="1" value="1"></label>
+  </div>
+  <p class="hint" data-i18n="verHint"></p>
+</section>
+
+<section class="step s-motion">
+  <h2 data-i18n="s3"></h2>
+  <div class="iconrow">
+    <div class="previews"><canvas id="pv1" width="96" height="96"></canvas><canvas id="pv2" width="96" height="96"></canvas></div>
+    <div class="grid">
+      <label class="wide"><span data-i18n="iconFile"></span><input id="iconFile" type="file" accept="image/*"></label>
+      <label><span data-i18n="shape"></span><select id="iconShape"><option value="rounded" data-i18n="shRounded"></option><option value="circle" data-i18n="shCircle"></option><option value="square" data-i18n="shSquare"></option></select></label>
+      <label><span data-i18n="iconBg"></span><input id="iconBg" type="color" value="#ff8c1a"></label>
+      <label class="wide"><span data-i18n="iconPad"></span><input id="iconPad" type="range" min="0" max="35" value="8"></label>
+    </div>
+  </div>
+  <p class="hint" data-i18n="iconHint"></p>
+</section>
+
+<section class="step s-control">
+  <h2 data-i18n="s4"></h2>
+  <div class="grid">
+    <label><span data-i18n="orient"></span><select id="orientation">
+      <option value="landscape" data-i18n="oLand"></option><option value="portrait" data-i18n="oPort"></option><option value="auto" data-i18n="oAuto"></option>
+      <option value="landscape-locked">landscape (locked)</option><option value="portrait-locked">portrait (locked)</option><option value="landscape-reverse">landscape (reverse)</option><option value="sensor">sensor</option></select></label>
+    <label><span data-i18n="fps"></span><select id="fps"><option value="30">30 fps (Scratch)</option><option value="60">60 fps</option></select></label>
+    <label><span data-i18n="fit"></span><select id="fit"><option value="contain" data-i18n="fitContain"></option><option value="integer" data-i18n="fitInt"></option><option value="stretch" data-i18n="fitStretch"></option></select></label>
+    <label><span data-i18n="bg"></span><input id="background" type="color" value="#000000"></label>
+    <label><span data-i18n="back"></span><select id="backButton"><option value="confirm" data-i18n="bkConfirm"></option><option value="exit" data-i18n="bkExit"></option><option value="ignore" data-i18n="bkIgnore"></option></select></label>
+    <label><span data-i18n="start"></span><select id="autoStart"><option value="tap" data-i18n="stTap"></option><option value="auto" data-i18n="stAuto"></option></select></label>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" id="fullscreen" checked> <span data-i18n="fullscreen"></span></label>
+    <label><input type="checkbox" id="keepScreenOn" checked> <span data-i18n="keepOn"></span></label>
+    <label><input type="checkbox" id="turbo"> <span data-i18n="turbo"></span></label>
+    <label><input type="checkbox" id="highQualityPen" checked> <span data-i18n="hqPen"></span></label>
+    <label><input type="checkbox" id="showMonitors" checked> <span data-i18n="monitors"></span></label>
+  </div>
+</section>
+
+<section class="step s-sensing">
+  <h2 data-i18n="s5"></h2>
+  <div class="grid">
+    <label><span data-i18n="gamepad"></span><select id="gpPreset"><option value="none" data-i18n="gpNone"></option><option value="arrows" data-i18n="gpArrows"></option><option value="arrows-ab" data-i18n="gpArrowsAB"></option><option value="wasd" data-i18n="gpWasd"></option></select></label>
+    <label><span data-i18n="gpSide"></span><select id="gpSide"><option value="normal" data-i18n="gpLeft"></option><option value="swap" data-i18n="gpRight"></option></select></label>
+    <label class="wide"><span data-i18n="gpExtra"></span><input id="gpExtra" placeholder="Z:z, X:x, Enter:Enter" autocapitalize="none" spellcheck="false"></label>
+  </div>
+  <p class="hint" data-i18n="gpHint"></p>
+</section>
+
+<section class="step s-operators">
+  <h2 data-i18n="s6"></h2>
+  <div class="checks">
+    <label><input type="checkbox" id="pInternet"> <span data-i18n="pInternet"></span></label>
+    <label><input type="checkbox" id="pMic"> <span data-i18n="pMic"></span></label>
+    <label><input type="checkbox" id="pCamera"> <span data-i18n="pCamera"></span></label>
+    <label><input type="checkbox" id="pVibrate" checked> <span data-i18n="pVibrate"></span></label>
+  </div>
+  <details>
+    <summary data-i18n="adv"></summary>
+    <div class="grid">
+      <label><span data-i18n="minSdk"></span><select id="minSdk"><option>21</option><option>23</option><option>24</option><option>26</option></select></label>
+      <label><span data-i18n="targetSdk"></span><select id="targetSdk"><option>30</option><option selected>33</option><option>34</option></select></label>
+      <label><span data-i18n="pixelRatio"></span><select id="maxPixelRatio"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
+      <label class="wide"><span data-i18n="tapText"></span><input id="tapText" value="Tap to start"></label>
+      <label class="check wide"><input type="checkbox" id="debug"> <span data-i18n="debug"></span></label>
+    </div>
+  </details>
+</section>
+
+<section class="step s-pen">
+  <h2 data-i18n="s7"></h2>
+  <p class="hint" data-i18n="keyHint"></p>
+  <p id="keyInfo" class="muted"></p>
+  <div class="row">
+    <button type="button" class="ghost" id="keyExport" data-i18n="keyExport"></button>
+    <label class="ghost btn"><span data-i18n="keyImport"></span><input id="keyImport" type="file" accept=".json,application/json" hidden></label>
+    <button type="button" class="ghost" id="keyNew" data-i18n="keyNew"></button>
+  </div>
+</section>
+
+<section class="buildbar">
+  <button id="build" class="primary" type="button" disabled data-i18n="build"></button>
+  <p id="status" role="status" class="muted"></p>
+  <a id="download" class="primary link" hidden download></a>
+  <ol id="after" class="after" hidden></ol>
+</section>
+</main>
+<footer><span data-i18n="foot"></span> · <a href="https://github.com/rimsky-yamatov/apkatch">GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
