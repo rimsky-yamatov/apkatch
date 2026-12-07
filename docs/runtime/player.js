@@ -29,7 +29,6 @@
     var dpr = Math.min(window.devicePixelRatio || 1, cfg.maxPixelRatio || 2);
     if (renderer) renderer.resize(Math.round(w * dpr), Math.round(h * dpr));
     $('monitors').style.transform = 'scale(' + (w / SW) + ',' + (h / SH) + ')';
-    $('pad').style.left = ((W - w) / 2 < 0 ? 0 : -(W - w) / 2) + 'px';
   }
 
   // ---------- input ----------
