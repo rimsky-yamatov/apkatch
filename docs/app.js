@@ -3,7 +3,7 @@ import { generateKeystore, loadKeystore, sha256 } from './lib/sign.js';
 import { inspectProject } from './lib/project.js';
 import { makeIcons, loadImage, drawLegacy } from './lib/icon.js';
 
-const RUNTIME = ['index.html', 'player.js', 'player.css', 'scratch-vm.js', 'scratch-render.js', 'scratch-svg-renderer.js', 'scratch-storage.js', 'scratch-audio.js'];
+const RUNTIME = ['index.html', 'player.js', 'player.css', 'scratch-vm.js', 'scratch-render.js', 'scratch-svg-renderer.js', 'scratch-storage.js', 'scratch-audio.js', 'NOTICE.txt'];
 const $ = (id) => document.getElementById(id);
 
 // ---------- i18n ----------
@@ -22,7 +22,7 @@ const I = {
     s6: '6. 権限と詳細', pInternet: 'インターネット', pMic: 'マイク（音量センサー）', pCamera: 'カメラ（ビデオ検出）', pVibrate: 'バイブレーション', adv: '詳細設定', minSdk: '対応する最低Android', targetSdk: '対象Android', pixelRatio: '描画の最大解像度倍率', tapText: '開始画面の文言', debug: 'デバッグ版（chrome://inspect で調査可能）',
     s7: '7. 署名キー', keyHint: 'アプリの更新には前回と同じキーが必要です。キーはこのブラウザにだけ保存されます。書き出して必ずバックアップしてください。', keyExport: 'キーを書き出す', keyImport: 'キーを読み込む', keyNew: '新しいキーを作る',
     build: 'APKを作る', tag: 'Scratch → APK', r1: 'プロジェクト', r2: 'アプリ', r3: 'アイコン', r4: '動作', r5: '操作', r6: '権限', r7: '署名',
-    foot: 'MIT License / Scratch Foundation の scratch-vm を利用', needProject: 'プロジェクトを選んでください。',
+    foot: 'MIT License / Scratch エンジンは AGPL-3.0', needProject: 'プロジェクトを選んでください。',
   },
   en: {
     lead: 'Turn a Scratch project into an Android app (.apk). Everything happens in this browser tab; your files are never uploaded.',
@@ -38,7 +38,7 @@ const I = {
     s6: '6. Permissions & advanced', pInternet: 'Internet', pMic: 'Microphone (loudness)', pCamera: 'Camera (video sensing)', pVibrate: 'Vibration', adv: 'Advanced', minSdk: 'Minimum Android', targetSdk: 'Target Android', pixelRatio: 'Max pixel ratio', tapText: 'Start screen text', debug: 'Debug build (inspect via chrome://inspect)',
     s7: '7. Signing key', keyHint: 'Updates must be signed with the same key. The key lives only in this browser — export it and keep a backup.', keyExport: 'Export key', keyImport: 'Import key', keyNew: 'Create new key',
     build: 'Build APK', tag: 'Scratch → APK', r1: 'Project', r2: 'App', r3: 'Icon', r4: 'Behavior', r5: 'Controls', r6: 'Permissions', r7: 'Key',
-    foot: 'MIT License · powered by scratch-vm', needProject: 'Choose a project first.',
+    foot: 'MIT License · Scratch engine is AGPL-3.0', needProject: 'Choose a project first.',
   },
 };
 let lang = localStorage.getItem('apkatch.lang') || ((navigator.language || '').startsWith('ja') ? 'ja' : 'en');

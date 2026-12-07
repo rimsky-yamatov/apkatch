@@ -45,6 +45,8 @@ await build({
 });
 console.log('bundled scratch-audio.js');
 
+writeFileSync(join(out, 'NOTICE.txt'), `This app bundles the Scratch engine (scratch-vm, scratch-render, scratch-svg-renderer, scratch-storage, scratch-audio),\nlicensed under AGPL-3.0-only. Source: https://github.com/scratchfoundation (see each package on npm for exact versions) and\nhttps://github.com/rimsky-yamatov/apkatch for the build tooling and player glue.\nScratch is a project of the Scratch Foundation. This app is not affiliated with or endorsed by it.\n`);
+
 // Player files (HTML shell + glue).
 for (const f of ['index.html', 'player.js', 'player.css']) copyFileSync(join(root, 'player', f), join(out, f));
 console.log('runtime ready:', out);

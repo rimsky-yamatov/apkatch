@@ -1,0 +1,4 @@
+This app bundles the Scratch engine (scratch-vm, scratch-render, scratch-svg-renderer, scratch-storage, scratch-audio),
+licensed under AGPL-3.0-only. Source: https://github.com/scratchfoundation (see each package on npm for exact versions) and
+https://github.com/rimsky-yamatov/apkatch for the build tooling and player glue.
+Scratch is a project of the Scratch Foundation. This app is not affiliated with or endorsed by it.
