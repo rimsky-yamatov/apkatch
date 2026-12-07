@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reference manifest used only to build the template (resources.arsc + classes.dex).
+     The real manifest is generated per-app by docs/lib/axml.js. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.apkatch.app" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
+    <application android:label="apkatch" android:icon="@mipmap/ic_launcher">
+        <activity android:name="dev.apkatch.runtime.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
