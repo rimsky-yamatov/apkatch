@@ -9,24 +9,37 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>apkatch</h1></div>
-  <p class="lead" data-i18n="lead"></p>
-  <button id="langBtn" class="ghost" type="button" aria-label="Language">EN</button>
+<header class="menubar">
+  <span class="logo" aria-hidden="true"></span><h1>apkatch</h1>
+  <span class="tag" data-i18n="tag"></span>
+  <span class="sp"></span>
+  <a class="mb" href="https://github.com/rimsky-yamatov/apkatch">GitHub</a>
+  <button id="langBtn" class="mb" type="button" aria-label="Language">EN</button>
 </header>
 
+<div class="layout">
+<nav class="rail" aria-label="Sections">
+  <a href="#s1" style="--c:#ffbf00"><i></i><span data-i18n="r1"></span></a>
+  <a href="#s2" style="--c:#9966ff"><i></i><span data-i18n="r2"></span></a>
+  <a href="#s3" style="--c:#4c97ff"><i></i><span data-i18n="r3"></span></a>
+  <a href="#s4" style="--c:#ffab19"><i></i><span data-i18n="r4"></span></a>
+  <a href="#s5" style="--c:#5cb1d6"><i></i><span data-i18n="r5"></span></a>
+  <a href="#s6" style="--c:#59c059"><i></i><span data-i18n="r6"></span></a>
+  <a href="#s7" style="--c:#0fbd8c"><i></i><span data-i18n="r7"></span></a>
+</nav>
 <main>
-<section class="step s-events">
+<p class="lead" data-i18n="lead"></p>
+<section class="step s-events" id="s1">
   <h2 data-i18n="s1"></h2>
   <label class="drop" id="drop" tabindex="0">
     <input type="file" id="projectFile" accept=".sb3,.sb2,.sb,.json,application/zip" hidden>
-    <b id="dropTitle" data-i18n="drop"></b>
-    <span id="dropInfo" class="muted" data-i18n="dropHint"></span>
+    <b id="dropTitle"></b>
+    <span id="dropInfo" class="muted"></span>
   </label>
   <ul id="warnings" class="warn" hidden></ul>
 </section>
 
-<section class="step s-looks">
+<section class="step s-looks" id="s2">
   <h2 data-i18n="s2"></h2>
   <div class="grid">
     <label><span data-i18n="appName"></span><input id="appName" value="My Scratch Game" maxlength="60"></label>
@@ -37,10 +50,10 @@
   <p class="hint" data-i18n="verHint"></p>
 </section>
 
-<section class="step s-motion">
+<section class="step s-motion" id="s3">
   <h2 data-i18n="s3"></h2>
   <div class="iconrow">
-    <div class="previews"><canvas id="pv1" width="96" height="96"></canvas><canvas id="pv2" width="96" height="96"></canvas></div>
+    <div class="previews"><canvas id="pv3" width="96" height="96"></canvas><canvas id="pv4" width="96" height="96"></canvas></div>
     <div class="grid">
       <label class="wide"><span data-i18n="iconFile"></span><input id="iconFile" type="file" accept="image/*"></label>
       <label><span data-i18n="shape"></span><select id="iconShape"><option value="rounded" data-i18n="shRounded"></option><option value="circle" data-i18n="shCircle"></option><option value="square" data-i18n="shSquare"></option></select></label>
@@ -51,7 +64,7 @@
   <p class="hint" data-i18n="iconHint"></p>
 </section>
 
-<section class="step s-control">
+<section class="step s-control" id="s4">
   <h2 data-i18n="s4"></h2>
   <div class="grid">
     <label><span data-i18n="orient"></span><select id="orientation">
@@ -72,7 +85,7 @@
   </div>
 </section>
 
-<section class="step s-sensing">
+<section class="step s-sensing" id="s5">
   <h2 data-i18n="s5"></h2>
   <div class="grid">
     <label><span data-i18n="gamepad"></span><select id="gpPreset"><option value="none" data-i18n="gpNone"></option><option value="arrows" data-i18n="gpArrows"></option><option value="arrows-ab" data-i18n="gpArrowsAB"></option><option value="wasd" data-i18n="gpWasd"></option></select></label>
@@ -82,7 +95,7 @@
   <p class="hint" data-i18n="gpHint"></p>
 </section>
 
-<section class="step s-operators">
+<section class="step s-operators" id="s6">
   <h2 data-i18n="s6"></h2>
   <div class="checks">
     <label><input type="checkbox" id="pInternet"> <span data-i18n="pInternet"></span></label>
@@ -102,7 +115,7 @@
   </details>
 </section>
 
-<section class="step s-pen">
+<section class="step s-pen" id="s7">
   <h2 data-i18n="s7"></h2>
   <p class="hint" data-i18n="keyHint"></p>
   <p id="keyInfo" class="muted"></p>
@@ -113,13 +126,17 @@
   </div>
 </section>
 
-<section class="buildbar">
-  <button id="build" class="primary" type="button" disabled data-i18n="build"></button>
-  <p id="status" role="status" class="muted"></p>
-  <a id="download" class="primary link" hidden download></a>
-  <ol id="after" class="after" hidden></ol>
-</section>
+
 </main>
+<aside class="stagepane">
+  <div class="stagehead"><button id="build" class="flag" type="button" disabled aria-label="Build APK"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3v18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4h13l-3 4.5 3 4.5H5z" fill="#4cbf56" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button><b data-i18n="build"></b></div>
+  <div class="stage" id="stage"><canvas id="pv1" width="96" height="96"></canvas><span id="pvName"></span></div>
+  <canvas id="pv2" width="96" height="96" hidden></canvas>
+  <p id="status" role="status" class="muted"></p>
+  <a id="download" class="dl" hidden download></a>
+  <ol id="after" class="after" hidden></ol>
+</aside>
+</div>
 <footer><span data-i18n="foot"></span> · <a href="https://github.com/rimsky-yamatov/apkatch">GitHub</a></footer>
 <script type="module" src="app.js"></script>
 </body>

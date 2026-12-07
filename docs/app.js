@@ -21,7 +21,8 @@ const I = {
     gpExtra: '追加ボタン (表示名:キー をカンマ区切り)', gpHint: 'キーボード操作のゲームをスマホで遊べるようにします。キー名は a, z, Enter, space など。',
     s6: '6. 権限と詳細', pInternet: 'インターネット', pMic: 'マイク（音量センサー）', pCamera: 'カメラ（ビデオ検出）', pVibrate: 'バイブレーション', adv: '詳細設定', minSdk: '対応する最低Android', targetSdk: '対象Android', pixelRatio: '描画の最大解像度倍率', tapText: '開始画面の文言', debug: 'デバッグ版（chrome://inspect で調査可能）',
     s7: '7. 署名キー', keyHint: 'アプリの更新には前回と同じキーが必要です。キーはこのブラウザにだけ保存されます。書き出して必ずバックアップしてください。', keyExport: 'キーを書き出す', keyImport: 'キーを読み込む', keyNew: '新しいキーを作る',
-    build: 'APKを作る', foot: 'MIT License / Scratch Foundation の scratch-vm を利用', needProject: 'プロジェクトを選んでください。',
+    build: 'APKを作る', tag: 'Scratch → APK', r1: 'プロジェクト', r2: 'アプリ', r3: 'アイコン', r4: '動作', r5: '操作', r6: '権限', r7: '署名',
+    foot: 'MIT License / Scratch Foundation の scratch-vm を利用', needProject: 'プロジェクトを選んでください。',
   },
   en: {
     lead: 'Turn a Scratch project into an Android app (.apk). Everything happens in this browser tab; your files are never uploaded.',
@@ -36,11 +37,11 @@ const I = {
     gpExtra: 'Extra buttons (label:key, comma separated)', gpHint: 'Makes keyboard games playable on a phone. Keys: a, z, Enter, space…',
     s6: '6. Permissions & advanced', pInternet: 'Internet', pMic: 'Microphone (loudness)', pCamera: 'Camera (video sensing)', pVibrate: 'Vibration', adv: 'Advanced', minSdk: 'Minimum Android', targetSdk: 'Target Android', pixelRatio: 'Max pixel ratio', tapText: 'Start screen text', debug: 'Debug build (inspect via chrome://inspect)',
     s7: '7. Signing key', keyHint: 'Updates must be signed with the same key. The key lives only in this browser — export it and keep a backup.', keyExport: 'Export key', keyImport: 'Import key', keyNew: 'Create new key',
-    build: 'Build APK', foot: 'MIT License · powered by scratch-vm', needProject: 'Choose a project first.',
+    build: 'Build APK', tag: 'Scratch → APK', r1: 'Project', r2: 'App', r3: 'Icon', r4: 'Behavior', r5: 'Controls', r6: 'Permissions', r7: 'Key',
+    foot: 'MIT License · powered by scratch-vm', needProject: 'Choose a project first.',
   },
 };
-let lang = localStorage.getItem('apkatch.lang') || (navigator.language || '').startsWith('ja') ? 'ja' : 'en';
-if (localStorage.getItem('apkatch.lang')) lang = localStorage.getItem('apkatch.lang');
+let lang = localStorage.getItem('apkatch.lang') || ((navigator.language || '').startsWith('ja') ? 'ja' : 'en');
 const t = (k) => I[lang][k] ?? I.en[k] ?? k;
 function applyLang() {
   document.documentElement.lang = lang;
@@ -81,17 +82,21 @@ $('packageName').addEventListener('input', () => { $('packageName').dataset.touc
 let iconImg = null;
 function drawPreviews() {
   const o = iconOpts();
-  const a = $('pv1').getContext('2d'), b = $('pv2').getContext('2d');
+  const a = $('pv3').getContext('2d'), b = $('pv4').getContext('2d'), c = $('pv1').getContext('2d');
+  $('pvName').textContent = $('appName').value; $('stage').style.background = $('background').value;
+  c.clearRect(0, 0, 96, 96); if (src0()) c.drawImage(drawLegacy(src0(), 96, o), 0, 0);
   [a, b].forEach((c) => c.clearRect(0, 0, 96, 96));
   const src = iconImg || defaultIcon;
   if (!src) return;
   a.drawImage(drawLegacy(src, 96, o), 0, 0);
   b.drawImage(drawLegacy(src, 96, { ...o, shape: 'circle' }), 0, 0);
 }
+const src0 = () => iconImg || defaultIcon;
 const iconOpts = () => ({ shape: $('iconShape').value, background: $('iconBg').value, padding: +$('iconPad').value });
 let defaultIcon = null;
 { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><path d="M42 10h12l32 76H68L48 36 28 86H10z" fill="#fff"/></svg>'); i.decode().then(() => { defaultIcon = i; drawPreviews(); }); }
 $('iconFile').onchange = async (e) => { iconImg = e.target.files[0] ? await loadImage(e.target.files[0]) : null; drawPreviews(); };
+$('appName').addEventListener('input', drawPreviews); $('background').addEventListener('input', drawPreviews);
 ['iconShape', 'iconBg', 'iconPad'].forEach((id) => $(id).addEventListener('input', drawPreviews));
 
 // ---------- keystore ----------
