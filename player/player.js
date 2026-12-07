@@ -7,6 +7,16 @@
   var SW = 480, SH = 360;
   var native = window.ApkatchNative || {};
 
+  // UMD bundles differ: some export the class itself, some a namespace object ({ ScratchStorage }, { default }).
+  function ctor(ns, names, label) {
+    if (typeof ns === 'function') return ns;
+    if (ns) {
+      for (var i = 0; i < names.length; i++) if (typeof ns[names[i]] === 'function') return ns[names[i]];
+      if (ns.default && typeof ns.default === 'function') return ns.default;
+    }
+    throw new Error(label + ' not found in bundle (' + (ns ? Object.keys(ns).slice(0, 8).join(',') : typeof ns) + ')');
+  }
+
   function setMsg(t) { $('splashmsg').textContent = t; }
   function setBar(p) { $('bar').firstChild.style.width = Math.round(p * 100) + '%'; }
   function fail(e) {
@@ -160,14 +170,16 @@
     window.addEventListener('resize', layout);
     window.addEventListener('orientationchange', function () { setTimeout(layout, 120); });
 
-    vm = new VirtualMachine();
-    var storage = new ScratchStorage();
+    var VM = ctor(window.VirtualMachine, ['VirtualMachine'], 'VirtualMachine');
+    vm = new VM();
+    var storage = new (ctor(window.ScratchStorage, ['ScratchStorage'], 'ScratchStorage'))();
     vm.attachStorage(storage);
-    renderer = new ScratchRender(canvas);
+    renderer = new (ctor(window.ScratchRender, ['ScratchRender', 'RenderWebGL'], 'ScratchRender'))(canvas);
     vm.attachRenderer(renderer);
-    vm.attachV2SVGAdapter(new ScratchSVGRenderer.SVGRenderer());
-    vm.attachV2BitmapAdapter(new ScratchSVGRenderer.BitmapAdapter());
-    audio = new ScratchAudio();
+    var SR = window.ScratchSVGRenderer || {};
+    vm.attachV2SVGAdapter(new (ctor(SR.SVGRenderer, [], 'SVGRenderer'))());
+    vm.attachV2BitmapAdapter(new (ctor(SR.BitmapAdapter, [], 'BitmapAdapter'))());
+    audio = new (ctor(window.ScratchAudio, ['AudioEngine'], 'ScratchAudio'))();
     vm.attachAudioEngine(audio);
     if (cfg.highQualityPen !== false) renderer.setUseHighQualityRender(true);
     vm.setCompatibilityMode(cfg.fps !== 60);
