@@ -38,7 +38,7 @@ import java.util.Map;
 /** Hosts the Scratch player (assets/www) in a WebView. Everything is configured by assets/config.json. */
 public class MainActivity extends Activity {
     private static final String TAG = "apkatch";
-    private static final String HOST = "appassets.apkatch.invalid";
+    private static final String HOST = "appassets.androidplatform.net";
     private static final int REQ_PERMS = 41;
 
     private WebView web;
