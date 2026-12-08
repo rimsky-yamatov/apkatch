@@ -4,14 +4,14 @@ import { buildAxml, T } from './axml.js';
 import { signV1, signV2 } from './sign.js';
 
 const te = new TextEncoder();
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 export const ICON_RES_ID = 0x7f020000;
 export const ORIENTATIONS = { auto: -1, landscape: 6, portrait: 7, 'landscape-locked': 0, 'portrait-locked': 1, 'landscape-reverse': 8, sensor: 10 };
 
 export const DEFAULTS = {
   appName: 'My Scratch Game', packageName: 'dev.apkatch.game', versionName: '1.0', versionCode: 1, minSdk: 21, targetSdk: 33,
   orientation: 'landscape', fullscreen: true, keepScreenOn: true, backButton: 'confirm', exitMessage: 'Exit the game?',
-  background: '#000000', fit: 'contain', fps: 30, turbo: false, highQualityPen: true, maxPixelRatio: 2, autoStart: 'tap', tapText: 'Tap to start',
+  background: '#000000', fit: 'contain', fps: 30, turbo: false, interpolation: false, highQualityPen: false, unlimited: false, cloudLocal: true, tapKey: '', autoStart: 'auto', tapText: 'Tap to start',
   showMonitors: true, showSplashTitle: true, permissions: { internet: false, microphone: false, camera: false, vibrate: true },
   gamepad: { preset: 'none', opacity: 0.55, side: 'normal', haptics: true, extra: [] }, debug: false,
 };
@@ -81,7 +81,7 @@ function patchArscPackage(arsc, pkg) {
 
 function configJson(o, hasSplash) {
   const c = {
-    title: o.appName, background: o.background, fit: o.fit, fps: o.fps, turbo: o.turbo, highQualityPen: o.highQualityPen, maxPixelRatio: o.maxPixelRatio,
+    title: o.appName, background: o.background, fit: o.fit, fps: o.fps, turbo: o.turbo, interpolation: o.interpolation, highQualityPen: o.highQualityPen, unlimited: o.unlimited, cloudLocal: o.cloudLocal, tapKey: o.tapKey, storageKey: o.packageName,
     autoStart: o.autoStart, tapText: o.tapText, showMonitors: o.showMonitors, showSplashTitle: o.showSplashTitle, projectFile: 'project.bin',
     builtWith: 'apkatch ' + VERSION, fullscreen: o.fullscreen, keepScreenOn: o.keepScreenOn, backButton: o.backButton, exitMessage: o.exitMessage, debug: o.debug,
     gamepad: { controls: gamepadControls(o.gamepad), opacity: o.gamepad.opacity, side: o.gamepad.side, haptics: o.gamepad.haptics },
