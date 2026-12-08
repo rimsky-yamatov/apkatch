@@ -31,6 +31,8 @@ const project = {
         sm: { opcode: 'sound_sounds_menu', next: null, parent: 'p', inputs: {}, fields: { SOUND_MENU: ['pop', null] }, shiftKey: false, topLevel: false, shadow: true },
         pd: { opcode: 'pen_penDown', next: 'sw', parent: 'p', inputs: {}, fields: {}, shiftKey: false, topLevel: false },
         sw: { opcode: 'looks_nextcostume', next: null, parent: 'pd', inputs: {}, fields: {}, shiftKey: false, topLevel: false },
+        c: { opcode: 'event_whenthisspriteclicked', next: 'cy', parent: null, inputs: {}, fields: {}, shiftKey: false, topLevel: true, x: 300, y: 0 },
+        cy: { opcode: 'motion_changeyby', next: null, parent: 'c', inputs: { DY: [1, [4, '25']] }, fields: {}, shiftKey: false, topLevel: false },
         m: { opcode: 'motion_changexby', next: null, parent: 'h', inputs: { DX: [1, [4, '10']] }, fields: {}, shiftKey: false, topLevel: false },
       } },
   ],

@@ -9,6 +9,7 @@ await (await pg.$('#projectFile')).uploadFile(new URL('./fixture.sb3', import.me
 await (await pg.$('#iconFile')).uploadFile(new URL('./icon.png', import.meta.url).pathname);
 await new Promise(r=>setTimeout(r,500));
 await pg.select('#gpPreset','arrows-ab'); await pg.type('#gpExtra','Z:z'); await pg.select('#orientation','landscape');
+await pg.evaluate(() => document.getElementById('debug').click());
 await pg.click('#build');
 await pg.waitForFunction(()=>!document.getElementById('download').hidden||document.getElementById('status').classList.contains('err'),{timeout:60000});
 console.log('STATUS', await pg.$eval('#status',e=>e.textContent));
