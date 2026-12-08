@@ -1,4 +1,5 @@
-This app bundles the Scratch engine (scratch-vm, scratch-render, scratch-svg-renderer, scratch-storage, scratch-audio),
-licensed under AGPL-3.0-only. Source: https://github.com/scratchfoundation (see each package on npm for exact versions) and
-https://github.com/rimsky-yamatov/apkatch for the build tooling and player glue.
-Scratch is a project of the Scratch Foundation. This app is not affiliated with or endorsed by it.
+This app bundles the TurboWarp "Scaffolding" player (@turbowarp/packager 3.14.0), which contains a modified Scratch engine
+(scratch-vm, scratch-render, scratch-audio, scratch-storage, scratch-svg-renderer) and other open-source components.
+These are distributed under their own licenses (see scaffolding.js.LICENSE.txt and the repositories below).
+Sources: https://github.com/TurboWarp/packager , https://github.com/TurboWarp/scratch-vm , https://github.com/rimsky-yamatov/apkatch
+Scratch is a project of the Scratch Foundation. TurboWarp is a separate project. This app is not affiliated with or endorsed by either.
